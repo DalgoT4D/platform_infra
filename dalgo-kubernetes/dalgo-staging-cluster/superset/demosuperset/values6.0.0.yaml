@@ -296,9 +296,11 @@ configOverrides:
 
     LOG_RETENTION_DAYS = int(os.environ.get("LOG_RETENTION_DAYS", "365"))
 
-    from superset.tasks.celery_app import app as celery_app
+    # shared_task, not superset.tasks.celery_app: importing that module calls create_app(),
+    # which re-enters app init while this config is still loading and crashes every pod.
+    from celery import shared_task
 
-    @celery_app.task(name="logs.cleanup")
+    @shared_task(name="logs.cleanup")
     def cleanup_logs():
         from superset.extensions import db
         from sqlalchemy import text
