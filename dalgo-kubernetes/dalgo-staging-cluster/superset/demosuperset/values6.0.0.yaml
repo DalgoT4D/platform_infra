@@ -526,14 +526,16 @@ configMountPath: "/app/pythonpath"
 extraConfigMountPath: "/app/configs"
 
 image:
-  repository: tech4dev/superset
+  # ECR pull-through cache of Docker Hub (rollback: tech4dev/superset)
+  repository: 323443472031.dkr.ecr.ap-south-1.amazonaws.com/docker-hub/tech4dev/superset
   tag: 6.0.0
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
 
 initImage:
-  repository: apache/superset
+  # ECR pull-through cache of Docker Hub (rollback: apache/superset)
+  repository: 323443472031.dkr.ecr.ap-south-1.amazonaws.com/docker-hub/apache/superset
   tag: dockerize
   pullPolicy: IfNotPresent
 
@@ -1206,6 +1208,8 @@ postgresql:
 # @default -- see `values.yaml`
 redis:
   image:
+    # ECR pull-through cache of Docker Hub (rollback: drop registry -> docker.io)
+    registry: 323443472031.dkr.ecr.ap-south-1.amazonaws.com/docker-hub
     repository: bitnamilegacy/redis
     tag: "7.0.10-debian-11-r4"
   ##
